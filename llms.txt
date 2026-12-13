@@ -6,6 +6,6 @@
 
 Combine HTTP status, operation type and response shape. For a 504 during task submission, check existing task records before submitting again.
 
-[Tool](https://modb-api.github.io/ai-api-error-guide/) · [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=llms)
+[Tool](https://kit.modbapi.com/ai-api-error-guide/) · [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=llms)
 
-[模型指南](https://modb-api.github.io/ai-model-guide/) · [视频任务提交后怎样避免重复计费？](https://modb-api.github.io/ai-model-guide/guide-video-tasks.html) · [seedance2.5](https://modb-api.github.io/ai-model-guide/seedance2.5.html) · [grok-imagine-video](https://modb-api.github.io/ai-model-guide/grok-imagine-video.html) · [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/) · [API 请求组装台](https://modb-api.github.io/ai-api-playground/)
+[模型指南](https://guide.modbapi.com/) · [视频任务提交后怎样避免重复计费？](https://guide.modbapi.com/guide-video-tasks.html) · [seedance2.5](https://guide.modbapi.com/seedance2.5.html) · [grok-imagine-video](https://guide.modbapi.com/grok-imagine-video.html) · [SSE 流式响应解析器 · LLM Stream Viewer](https://kit.modbapi.com/llm-sse-viewer/) · [API 请求组装台](https://kit.modbapi.com/ai-api-playground/)

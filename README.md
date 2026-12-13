@@ -2,7 +2,7 @@
 
 根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
 
-[打开工具](https://modb-api.github.io/ai-api-error-guide/) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme)
+[打开工具](https://kit.modbapi.com/ai-api-error-guide/) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme)
 
 ## 示例
 
@@ -16,4 +16,4 @@
 
 ## 配套资源
 
-[模型指南](https://modb-api.github.io/ai-model-guide/) · [视频任务提交后怎样避免重复计费？](https://modb-api.github.io/ai-model-guide/guide-video-tasks.html) · [seedance2.5](https://modb-api.github.io/ai-model-guide/seedance2.5.html) · [grok-imagine-video](https://modb-api.github.io/ai-model-guide/grok-imagine-video.html) · [SSE 流式响应解析器 · LLM Stream Viewer](https://modb-api.github.io/llm-sse-viewer/) · [API 请求组装台](https://modb-api.github.io/ai-api-playground/)
+[模型指南](https://guide.modbapi.com/) · [视频任务提交后怎样避免重复计费？](https://guide.modbapi.com/guide-video-tasks.html) · [seedance2.5](https://guide.modbapi.com/seedance2.5.html) · [grok-imagine-video](https://guide.modbapi.com/grok-imagine-video.html) · [SSE 流式响应解析器 · LLM Stream Viewer](https://kit.modbapi.com/llm-sse-viewer/) · [API 请求组装台](https://kit.modbapi.com/ai-api-playground/)
