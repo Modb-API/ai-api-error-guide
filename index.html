@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI API 错误排查手册 · API error field guide | ModbAPI</title>
+    <meta
+      name="description"
+      content="根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。"
+    />
+    <link
+      rel="canonical"
+      href="https://modb-api.github.io/ai-api-error-guide/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI API 错误排查手册" />
+    <meta
+      property="og:description"
+      content="根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。"
+    />
+    <meta
+      property="og:url"
+      content="https://modb-api.github.io/ai-api-error-guide/"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="API error field guide" />
+    <meta
+      name="twitter:description"
+      content="根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI API 错误排查手册",
+        "alternateName": "API error field guide",
+        "description": "根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。",
+        "url": "https://modb-api.github.io/ai-api-error-guide/",
+        "inLanguage": "zh-CN",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="https://modb-api.github.io/ai-model-guide/"
+          ><b>M</b> ModbAPI　/　工具 21</a
+        ><a href="https://github.com/Modb-API/ai-api-error-guide">GitHub ↗</a>
+      </nav>
+      <header>
+        <small>API ERROR FIELD GUIDE</small>
+        <h1>AI API 错误排查手册</h1>
+        <p>
+          根据 HTTP
+          状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
+        </p>
+      </header>
+      <section>
+        <form>
+          <label
+            >状态或现象<select>
+              <option>429</option>
+              <option>400</option>
+              <option>401</option>
+              <option>403</option>
+              <option>404</option>
+              <option>413</option>
+              <option>422</option>
+              <option>500</option>
+              <option>502</option>
+              <option>503</option>
+              <option>504</option>
+              <option>200 / 输出异常</option>
+            </select></label
+          ><label
+            >操作类型<select>
+              <option>查询已有资源</option>
+              <option>创建生成任务</option>
+              <option>流式回答中断</option>
+            </select></label
+          ><label
+            >响应特征<select>
+              <option>一般响应</option>
+              <option>返回 HTML</option>
+              <option>JSON 字段缺失</option>
+              <option>连接中途断开</option>
+            </select></label
+          >
+          <div class="actions"><button type="reset">恢复示例</button></div>
+        </form>
+        <aside>
+          <div class="actions">
+            <small>结果预览</small><button id="copy">复制结果</button>
+          </div>
+          <h2 id="headline" aria-live="polite"></h2>
+          <pre id="output"></pre>
+          <p id="tip"></p>
+          <span id="status" role="status"></span>
+        </aside>
+      </section>
+      <article>
+        <div>
+          <h2>用示例核对结果</h2>
+          <p>
+            创建视频任务时若收到 504，先查询任务记录。查询类请求收到 429
+            时先看配额与限速信息，再判断是否等待。
+          </p>
+        </div>
+        <div>
+          <h2>使用要点</h2>
+          <p>
+            保留请求编号、发生时间和脱敏后的最小请求。按服务实际错误体判断原因，排查时不要公开用户内容或访问凭据。
+          </p>
+        </div>
+      </article>
+      <h2>配套工具与教程</h2>
+      <div class="links">
+        <a href="https://modb-api.github.io/ai-model-guide/">模型指南 ↗</a
+        ><a
+          href="https://modb-api.github.io/ai-model-guide/guide-video-tasks.html"
+          >视频任务提交后怎样避免重复计费？ ↗</a
+        ><a href="https://modb-api.github.io/ai-model-guide/seedance2.5.html"
+          >seedance2.5 ↗</a
+        ><a
+          href="https://modb-api.github.io/ai-model-guide/grok-imagine-video.html"
+          >grok-imagine-video ↗</a
+        ><a href="https://modb-api.github.io/llm-sse-viewer/"
+          >SSE 流式响应解析器 · LLM Stream Viewer ↗</a
+        ><a href="https://modb-api.github.io/ai-api-playground/"
+          >API 请求组装台 ↗</a
+        >
+      </div>
+      <footer>
+        <span>本地计算，输入内容不会上传。</span
+        ><a
+          href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool"
+          >在 ModbAPI 核对模型和定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
