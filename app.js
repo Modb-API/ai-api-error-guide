@@ -19,16 +19,19 @@ function render() {
     "保留已接收内容，确认是否支持续传。",
   ][action.selectedIndex];
   $("headline").textContent = reason + " · " + action.value;
+  $("retryGuide").hidden = !["429", "额度不足", "速率受限"].includes(reason);
   $("output").textContent = [advice[reason], hint, retry]
     .filter(Boolean)
     .join("\n\n");
   $("status").textContent = "";
+  $("tip").textContent = "";
 }
 function inspect(text) {
   statusCode.value = diagnose(text);
   fragment.value = "";
-  $("tip").textContent = "已遮蔽并丢弃全部原文，仅保留分类。";
   render();
+  $("tip").textContent =
+    "已遮蔽并丢弃全部原文，仅保留分类。分类为排查建议，不代表实际 HTTP 响应。";
 }
 fragment.onpaste = (e) => {
   e.preventDefault();

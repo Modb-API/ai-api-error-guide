@@ -21,11 +21,41 @@ const advice = {
     "请求体或返回内容不是合法 JSON。检查引号、尾逗号、Content-Type 与截断；解析通过前停止。",
   "SSE 中断":
     "流可能被代理或超时截断。检查最后完整事件和协议结束标志；已有输出或不支持续传时不要整单重放。",
+  额度不足:
+    "余额或硬配额可能已用尽。停止自动重试，核对账号分组、账期和可用额度。不要将它当作短期限速反复请求。",
+  速率受限:
+    "请求或 Token 速率超限。暂停共享队列，核对 Retry-After，降低并发。超过业务时限或结果未明时不要重发。",
   不确定:
     "证据不足，不确定。请在本机核对 HTTP 状态、错误类型和任务记录；原因未明前停止自动重试。",
 };
 function diagnose(fragment) {
   const text = fragment.slice(0, 4096);
+  const match = text.match(
+    /(?:^\s*|\bHTTP(?:\/\d(?:\.\d)?)?\s+|\b(?:status(?:_?code)?|code|error)["'\s:=]+)(400|401|403|404|413|422|429|500|502|503|504)\b/im,
+  );
+  const status = match?.[1];
+  // These errors often share HTTP 429 but require different retry decisions.
+  if (!status || status === "429") {
+    if (
+      /\binsufficient_quota\b|\binsufficient balance\b|余额不足|额度不足|配额耗尽/i.test(
+        text,
+      )
+    )
+      return "额度不足";
+    if (
+      /\brate_limit_(?:exceeded|error)\b|too many requests|请求过于频繁/i.test(
+        text,
+      )
+    )
+      return "速率受限";
+  }
+  if (status && !["400", "422"].includes(status)) return status;
+  if (!status) {
+    if (/\b(?:invalid_api_key|authentication_error)\b/i.test(text))
+      return "401";
+    if (/\bpermission_error\b/i.test(text)) return "403";
+    if (/\bmodel_not_found\b/i.test(text)) return "404";
+  }
   if (
     /context[_ -](?:length[_ -]exceeded|window)|too many tokens|maximum context|上下文过长|prompt is too long/i.test(
       text,
@@ -50,8 +80,5 @@ function diagnose(fragment) {
     )
   )
     return "SSE 中断";
-  const match = text.match(
-    /(?:^\s*|\bHTTP(?:\/\d(?:\.\d)?)?\s+|\b(?:status(?:_code)?|code|error)["'\s:=]+)(400|401|403|404|413|422|429|500|502|503|504)\b/im,
-  );
-  return match?.[1] || "不确定";
+  return status || "不确定";
 }

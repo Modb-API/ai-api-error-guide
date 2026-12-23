@@ -89,7 +89,8 @@
         <form autocomplete="off">
           <label
             >粘贴已脱敏片段（仅读前 4,096 字符）<textarea
-              id="fragment" disabled
+              id="fragment"
+              disabled
               rows="3"
               spellcheck="false"
               autocomplete="off"
@@ -133,7 +134,14 @@
             <small>结果预览</small><button id="copy">复制结果</button>
           </div>
           <h2 id="headline" aria-live="polite"></h2>
-          <pre id="output"></pre>
+          <pre id="output" tabindex="0"></pre>
+          <p id="retryGuide" hidden>
+            <a
+              href="https://kit.modbapi.com/ai-api-error-guide/rate-limits/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
+              style="color: inherit"
+              >查看等待时间、并发与重试示例 ↗</a
+            >
+          </p>
           <p id="tip"></p>
           <span id="status" role="status"></span>
         </aside>
@@ -143,7 +151,8 @@
           <h2>用示例核对结果</h2>
           <p>
             创建视频任务时若收到 504，先查询任务记录。查询类请求收到 429
-            时先看配额与限速信息，再判断是否等待。
+            时先看配额与限速信息，再判断是否等待。错误体为 insufficient_quota
+            时先停下核对额度；rate_limit_exceeded 则先查限速窗口。
           </p>
         </div>
         <div>
