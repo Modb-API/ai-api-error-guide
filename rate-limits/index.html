@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>API 429 限流：何时等待，何时停止 | ModbAPI Kit</title>
+    <meta
+      name="description"
+      content="先判断配额、速率和任务状态，再决定是否重试。这里不发送请求。"
+    />
+    <link
+      rel="canonical"
+      href="https://kit.modbapi.com/ai-api-error-guide/rate-limits/"
+    />
+    <meta
+      property="og:url"
+      content="https://kit.modbapi.com/ai-api-error-guide/rate-limits/"
+    />
+    <meta property="og:title" content="API 429 限流：何时等待，何时停止" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "API 429 限流：何时等待，何时停止",
+        "url": "https://kit.modbapi.com/ai-api-error-guide/rate-limits/",
+        "description": "先判断配额、速率和任务状态，再决定是否重试。这里不发送请求。",
+        "inLanguage": "zh-CN"
+      }
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script
+      defer
+      src="../links.js"
+      data-visit="ai-api-error-guide rate-limits guide"
+    ></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a
+          href="https://kit.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=rate-limits&amp;utm_term=guide"
+          >ModbAPI Kit</a
+        >
+        <a
+          href="https://kit.modbapi.com/setup/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=rate-limits&amp;utm_term=guide"
+          >客户端配置</a
+        >
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=rate-limits&amp;utm_term=guide"
+          >排错手册</a
+        >
+      </nav>
+      <header>
+        <small>MODBAPI　 /　 GUIDE</small>
+        <h1>API 429 限流：何时等待，何时停止</h1>
+        <p>先判断配额、速率和任务状态，再决定是否重试。这里不发送请求。</p>
+      </header>
+      <section>
+        <div>
+          <h2>先看失败的是哪一层</h2>
+          <p>
+            余额或硬配额耗尽时，等待几秒通常没有帮助。停止队列，核对当前分组、账期与余额。速率窗口可能按每分钟请求或
+            Token 分别计算；一次超长输入也可能挤满窗口。
+          </p>
+          <h2>读懂 Retry-After</h2>
+          <p>
+            若值为秒数，则至少等待这么久；若是 HTTP
+            日期，按该时间与当前时间的差值等待，注意本机时钟。服务端要求等 30
+            秒而业务只剩 10 秒时，应放弃本轮，而不是提前重发。
+          </p>
+        </div>
+        <aside>
+          <h2>例：8 个并行工作线程</h2>
+          <p>
+            共享同一个限额时，先统一暂停队列，把并发从 8 降到
+            2。不要让每个线程各自立即重试。
+          </p>
+          <p>
+            没有等待提示时，可按 1、2、4
+            秒指数退避，分别再加少量随机抖动。最多追加 3
+            次，并设总时限；恢复后逐步增加并发。此处是策略示例，不是服务端承诺。
+          </p>
+        </aside>
+      </section>
+      <article>
+        <div>
+          <h2>生成任务不要直接重放</h2>
+          <p>
+            超时或流式中断后，服务端可能仍在执行且已产生费用。先凭请求号核对结果，只有接口明确支持幂等时才按其约定复用幂等键。状态不明就停下。
+          </p>
+        </div>
+        <div>
+          <h2>检查重试放大</h2>
+          <p>
+            SDK 和业务层各执行 3 次尝试，最坏会叠成 9
+            次。只保留一层重试预算，统计真实提交数而非成功数。相同请求一直失败时停止，交给人工检查。
+          </p>
+          <a
+            href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=rate-limits&amp;utm_term=guide"
+            >返回离线诊断</a
+          >
+          ·
+          <a
+            href="https://kit.modbapi.com/ai-api-cost-calculator/monthly/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=rate-limits&amp;utm_term=guide"
+            >将重试计入预算</a
+          >
+        </div>
+      </article>
+      <footer>
+        <a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=rate-limits&amp;utm_term=guide"
+          >返回工具首页</a
+        >
+        <a
+          href="https://modbapi.com/zh/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=rate-limits&amp;utm_term=guide"
+          >在 ModbAPI 核对模型与定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

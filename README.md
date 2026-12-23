@@ -2,7 +2,7 @@
 
 根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
 
-[打开工具](https://kit.modbapi.com/ai-api-error-guide/) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme)
+[打开工具](https://kit.modbapi.com/ai-api-error-guide/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown)
 
 ## 示例
 
@@ -16,4 +16,10 @@
 
 ## 配套资源
 
-[模型指南](https://guide.modbapi.com/) · [视频任务提交后怎样避免重复计费？](https://guide.modbapi.com/guide-video-tasks.html) · [seedance2.5](https://guide.modbapi.com/seedance2.5.html) · [grok-imagine-video](https://guide.modbapi.com/grok-imagine-video.html) · [SSE 流式响应解析器 · LLM Stream Viewer](https://kit.modbapi.com/llm-sse-viewer/) · [API 请求组装台](https://kit.modbapi.com/ai-api-playground/)
+[模型指南](https://guide.modbapi.com/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown) · [视频任务提交后怎样避免重复计费？](https://guide.modbapi.com/guide-video-tasks.html?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown) · [seedance2.5](https://guide.modbapi.com/seedance2.5.html?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown) · [grok-imagine-video](https://guide.modbapi.com/grok-imagine-video.html?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown) · [SSE 流式响应解析器 · LLM Stream Viewer](https://kit.modbapi.com/llm-sse-viewer/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown) · [API 请求组装台](https://kit.modbapi.com/ai-api-playground/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown)
+
+## Kit · 2026-12-23
+
+仅粘贴已脱敏错误；只保留分类，立即丢弃原文。未知原因不推断，不代发重试。
+
+- [429 限流与重试](https://kit.modbapi.com/ai-api-error-guide/rate-limits/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-error-guide&utm_content=readme&utm_term=markdown)

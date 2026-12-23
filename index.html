@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>AI API 错误排查手册 · API error field guide | ModbAPI</title>
@@ -8,10 +12,7 @@
       name="description"
       content="根据 HTTP 状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。"
     />
-    <link
-      rel="canonical"
-      href="https://kit.modbapi.com/ai-api-error-guide/"
-    />
+    <link rel="canonical" href="https://kit.modbapi.com/ai-api-error-guide/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AI API 错误排查手册" />
     <meta
@@ -43,12 +44,20 @@
       }
     </script>
     <link rel="stylesheet" href="style.css" />
+    <script defer src="diagnosis.js"></script>
     <script defer src="app.js"></script>
+    <meta name="referrer" content="no-referrer" />
+    <script
+      defer
+      src="links.js"
+      data-visit="ai-api-error-guide tool footer"
+    ></script>
   </head>
   <body>
     <main>
       <nav>
-        <a href="https://guide.modbapi.com/"
+        <a
+          href="https://guide.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
           ><b>M</b> ModbAPI　/　工具 21</a
         ><a href="https://github.com/Modb-API/ai-api-error-guide">GitHub ↗</a>
       </nav>
@@ -59,9 +68,35 @@
           根据 HTTP
           状态、响应特征和任务类型，判断检查顺序、重试条件及重复计费风险。
         </p>
+        <p>
+          请先删除密钥、个人信息与请求正文。仅在本机提取错误类别，不保存原文；也可直接选择状态。<a
+            href="https://kit.modbapi.com/ai-api-error-guide/rate-limits/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
+            >429 处理流程</a
+          >
+          ·
+          <a
+            href="https://kit.modbapi.com/setup/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
+            >配置中心</a
+          >
+          ·
+          <a
+            href="https://kit.modbapi.com/ai-api-code-generator/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
+            >核对调用示例</a
+          >
+        </p>
       </header>
       <section>
-        <form>
+        <form autocomplete="off">
+          <label
+            >粘贴已脱敏片段（仅读前 4,096 字符）<textarea
+              id="fragment" disabled
+              rows="3"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="例如 HTTP 429；粘贴即分类，不显示原文"
+            ></textarea></label
+          ><button type="button" id="clear" disabled>清空诊断</button>
           <label
             >状态或现象<select>
               <option>429</option>
@@ -120,25 +155,30 @@
       </article>
       <h2>配套工具与教程</h2>
       <div class="links">
-        <a href="https://guide.modbapi.com/">模型指南 ↗</a
+        <a
+          href="https://guide.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
+          >模型指南 ↗</a
         ><a
-          href="https://guide.modbapi.com/guide-video-tasks.html"
+          href="https://guide.modbapi.com/guide-video-tasks.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
           >视频任务提交后怎样避免重复计费？ ↗</a
-        ><a href="https://guide.modbapi.com/seedance2.5.html"
+        ><a
+          href="https://guide.modbapi.com/seedance2.5.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
           >seedance2.5 ↗</a
         ><a
-          href="https://guide.modbapi.com/grok-imagine-video.html"
+          href="https://guide.modbapi.com/grok-imagine-video.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
           >grok-imagine-video ↗</a
-        ><a href="https://kit.modbapi.com/llm-sse-viewer/"
+        ><a
+          href="https://kit.modbapi.com/llm-sse-viewer/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
           >SSE 流式响应解析器 · LLM Stream Viewer ↗</a
-        ><a href="https://kit.modbapi.com/ai-api-playground/"
+        ><a
+          href="https://kit.modbapi.com/ai-api-playground/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
           >API 请求组装台 ↗</a
         >
       </div>
       <footer>
         <span>本地计算，输入内容不会上传。</span
         ><a
-          href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool"
+          href="https://modbapi.com/zh/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-error-guide&amp;utm_content=tool&amp;utm_term=footer"
           >在 ModbAPI 核对模型和定价 ↗</a
         >
       </footer>
